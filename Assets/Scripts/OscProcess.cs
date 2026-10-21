@@ -6,7 +6,7 @@ using extOSC;
 
 
 
-public class NewBehaviourScript : MonoBehaviour
+public class OscProcess : MonoBehaviour
 {
     public OSCReceiver oscReceiver;
 
@@ -23,8 +23,8 @@ public class NewBehaviourScript : MonoBehaviour
     // Start is called before the first frame update
     void Start()
     {
-        oscReceiver.Bind("/beta", TraiterMessageAlpha);
-        oscReceiver.Bind("/beta", TraiterMessageBeta);
+        oscReceiver.Bind("/valider", TraiterMessageValider);
+        oscReceiver.Bind("/tourner", TraiterMessageTourner);
     }
 
     // Update is called once per frame
@@ -42,7 +42,7 @@ public class NewBehaviourScript : MonoBehaviour
 
     }
 
-    void TraiterMessageAlpha(OSCMessage message)
+    void TraiterMessageTourner(OSCMessage message)
     {
         // Traiter un entier et l’appliquer à une propriété (flux continu)
 
@@ -50,7 +50,7 @@ public class NewBehaviourScript : MonoBehaviour
         int valeur = message.Values[0].IntValue;
 
         // Deboguer
-        // Debug.Log("Reçu : " + message.Address + " " + valeur);
+        Debug.Log("Reçu : " + message.Address + " " + valeur);
 
         // Ajustement de la valeur
         float ajustee = (
@@ -60,19 +60,20 @@ public class NewBehaviourScript : MonoBehaviour
         unlock.SetAngle(ajustee);
     }
 
-   void TraiterMessageBeta(OSCMessage message)
+   void TraiterMessageValider(OSCMessage message)
 {
     
+
     // Traiter un entier booléen (évènement discret)
 
     // Récupérer la valeur du premier argument en taant qu’entier :
     int valeur = message.Values[0].IntValue;
 
     // Deboguer
-    // Debug.Log("Reçu : " + message.Address + " " + valeur);
+    Debug.Log("Reçu : " + message.Address + " " + valeur);
 
     // Traiter la valeur
-    if ( valeur == 0 ) {
+    if ( valeur == 1 ) {
        unlock.CheckSolution();
     } else {
         // Si nécéssaire, appeler une fonction ici

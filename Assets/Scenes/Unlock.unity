@@ -213,6 +213,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   oscReceiver: {fileID: 21475027}
   oscTransmitter: {fileID: 21475026}
+  betaInMin: 0
+  betaInMax: 1023
+  betaOutMin: 0
+  betaOutMax: 1
+  unlock: {fileID: 1594030637}
 --- !u!1 &291346498
 GameObject:
   m_ObjectHideFlags: 0
